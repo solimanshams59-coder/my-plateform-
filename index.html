@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة الأستاذة لوزة - للعلوم الشرعية الأزهرية</title>
+    
+    <!-- أيقونات FontAwesome للأزرار والصور -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-color: #1b4d3e;
+            --primary-dark: #0f2d24;
+            --accent-color: #d4af37;
+            --accent-hover: #b89628;
+            --bg-color: #f4f7f6;
+            --card-bg: #ffffff;
+            --text-color: #2b2b2b;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        /* الهيدر الرئيسي */
+        header {
+            background: linear-gradient(rgba(15, 45, 36, 0.85), rgba(27, 77, 62, 0.85)), 
+                        url('https://images.unsplash.com/photo-1542816417-0983cbe82752?q=80&w=1200&auto=format&fit=crop') center/cover;
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+            border-bottom: 5px solid var(--accent-color);
+        }
+
+        header h1 {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        header p {
+            font-size: 1.3rem;
+            color: var(--accent-color);
+            font-weight: bold;
+        }
+
+        /* شريط التنقل والأزرار العليا */
+        nav {
+            background-color: var(--primary-dark);
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            padding: 15px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            color: white;
+            text-decoration: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            background-color: rgba(255,255,255,0.1);
+            font-size: 1rem;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-btn:hover {
+            background-color: var(--accent-color);
+            color: black;
+            transform: translateY(-2px);
+        }
+
+        /* الحاوية الرئيسية */
+        .container {
+            max-width: 1150px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        /* قسم التعريف بالأستاذة */
+        .hero {
+            background-color: var(--card-bg);
+            padding: 35px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.06);
+            margin-bottom: 50px;
+            flex-wrap: wrap;
+        }
+
+        .hero-img {
+            flex: 1;
+            min-width: 240px;
+            text-align: center;
+        }
+
+        .hero-img img {
+            width: 220px;
+            height: 220px;
+            border-radius: 50%;
+            border: 5px solid var(--accent-color);
+            object-fit: cover;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .hero-text {
+            flex: 2;
+            min-width: 280px;
+        }
+
+        .hero-text h2 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            font-size: 2rem;
+        }
+
+        .hero-text p {
+            font-size: 1.15rem;
+            color: #555;
+            margin-bottom: 20px;
+        }
+
+        /* العناوين */
+        .section-title {
+            text-align: center;
+            color: var(--primary-color);
+            margin: 50px 0 30px;
+            font-size: 2.2rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 4px;
+            background-color: var(--accent-color);
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+
+        .sub-title {
+            margin: 30px 0 20px;
+            color: var(--primary-color);
+            font-size: 1.5rem;
+            border-right: 5px solid var(--accent-color);
+            padding-right: 15px;
+        }
+
+        /* شبكة البطاقات والمواد */
+        .grid-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            border-top: 5px solid var(--primary-color);
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.12);
+        }
+
+        .card-img {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+        }
+
+        .card-body {
+            padding: 20px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+            justify-content: space-between;
+        }
+
+        .card-body h3 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            font-size: 1.3rem;
+        }
+
+        .card-body p {
+            color: #666;
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+        }
+
+        /* أزرار الاشتراك والمواد */
+        .btn-action {
+            display: inline-block;
+            width: 100%;
+            padding: 12px;
+            background-color: var(--accent-color);
+            color: #000;
+            font-weight: bold;
+            text-decoration: none;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+        }
+
+        .btn-action:hover {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        /* قسم التواصل والدعم */
+        .contact-box {
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+            color: white;
+            padding: 50px 20px;
+            border-radius: 20px;
+            margin-top: 60px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        .contact-box h2 {
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+        }
+
+        .contact-box p {
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+            color: #e0e0e0;
+        }
+
+        .contact-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .btn-call, .btn-whatsapp {
+            padding: 15px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.2rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .btn-call {
+            background-color: #27ae60;
+            color: white;
+        }
+
+        .btn-whatsapp {
+            background-color: #25d366;
+            color: white;
+        }
+
+        .btn-call:hover, .btn-whatsapp:hover {
+            transform: scale(1.05);
+        }
+
+        /* الفوتر */
+        footer {
+            text-align: center;
+            padding: 25px;
+            margin-top: 60px;
+            background-color: var(--primary-dark);
+            color: white;
+            font-size: 1rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- الهيدر والترويسة -->
+    <header>
+        <h1>منصة الأستاذة لوزة</h1>
+        <p><i class="fa-solid fa-mosque"></i> للعلوم الشرعية والأزهر الشريف <i class="fa-solid fa-book-quran"></i></p>
+    </header>
+
+    <!-- شريط التنقل للأقسام -->
+    <nav>
+        <a href="#about" class="nav-btn"><i class="fa-solid fa-star"></i> عن المنصة</a>
+        <a href="#prep" class="nav-btn"><i class="fa-solid fa-graduation-cap"></i> المرحلة الإعدادية</a>
+        <a href="#sec" class="nav-btn"><i class="fa-solid fa-user-graduate"></i> المرحلة الثانوية</a>
+        <a href="#contact" class="nav-btn"><i class="fa-solid fa-phone"></i> اتصل بنا</a>
+    </nav>
+
+    <div class="container">
+
+        <!-- بطاقة التعريف بالأستاذة -->
+        <section id="about" class="hero">
+            <div class="hero-img">
+                <img src="https://images.unsplash.com/photo-1532012197267-da84d127e765?q=80&w=400&auto=format&fit=crop" alt="الأستاذة لوزة للعلوم الشرعية">
+            </div>
+            <div class="hero-text">
+                <h2>أهلاً بكم في طريق التفوق الأزهرية ✨</h2>
+                <p>منصة متخصصة في شرح العلوم الشرعية لطلاب الأزهر الشريف بأسلوب مبسط وممتع يضمن أعلى الدرجات والفهم العميق للمناهج المقررة.</p>
+                <a href="#contact" class="btn-action" style="max-width: 200px;">احجز مكانك الآن</a>
+            </div>
+        </section>
+
+        <!-- المرحلة الإعدادية -->
+        <section id="prep">
+            <h2 class="section-title">المرحلة الإعدادية 📚</h2>
+            <div class="grid-cards">
+                
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1585829365295-ab7cd400c167?q=80&w=400&auto=format&fit=crop" class="card-img" alt="الفقه">
+                    <div class="card-body">
+                        <h3><i class="fa-solid fa-scale-balanced"></i> الفقه</h3>
+                        <p>تبسيط أحكام العبادات والمعاملات المقررة على المرحلة الإعدادية.</p>
+                        <button class="btn-action enroll-btn">انضم للدرس</button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1609599006353-e629aaabfeae?q=80&w=400&auto=format&fit=crop" class="card-img" alt="أصول الدين">
+                    <div class="card-body">
+                        <h3><i class="fa-solid fa-book"></i> أصول الدين</h3>
+                        <p>شرح التوحيد، التفسير، الحديث، والسيرة النبوية بكل سهولة.</p>
+                        <button class="btn-action enroll-btn">انضم للدرس</button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?q=80&w=400&auto=format&fit=crop" class="card-img" alt="الثقافة الإسلامية">
+                    <div class="card-body">
+                        <h3><i class="fa-solid fa-lightbulb"></i> الثقافة الإسلامية</h3>
+                        <p>بناء الفكر الأزهري الوسطي ومعالجة المفاهيم بأسلوب ممتع.</p>
+                        <button class="btn-action enroll-btn">انضم للدرس</button>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- المرحلة الثانوية -->
+        <section id="sec">
+            <h2 class="section-title">المرحلة الثانوية 🎓</h2>
+            
+            <h3 class="sub-title">أولاً: المذاهب الفقهية</h3>
+            <div class="grid-cards">
+                
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1455390582262-044cdead277a?q=80&w=400&auto=format&fit=crop" class="card-img" alt="الفقه الحنفي">
+                    <div class="card-body">
+                        <h3>الفقه الحنفي</h3>
+                        <p>شرح متكامل لأحكام ومسائل المذهب الحنفي بشكل شامل.</p>
+                        <button class="btn-action enroll-btn">انضم للدرس</button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?q=80&w=400&auto=format&fit=crop" class="card-img" alt="الفقه الشافعي">
+                    <div class="card-body">
+                        <h3>الفقه الشافعي</h3>
+                        <p>توضيح واستخراج المسائل الفقهية الشافعية بالأدلة الشرعية.</p>
+                        <button class="btn-action enroll-btn">انضم للدرس</button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1506784983877-45594efa4cbe?q=80&w=400&auto=format&fit=crop" class="card-img" alt="الفقه المالكي">
+                    <div class="card-body">
+                        <h3>الفقه المالكي</h3>
+                        <p>دراسة المعتمد في المذهب المالكي وتسهيل الحفظ والفهم.</p>
+                        <button class="btn-action enroll-btn">انضم للدرس</button>
+                    </div>
+                </div>
+
+            </div>
+
+            <h3 class="sub-title">ثانياً: العلوم الشرعية</h3>
+            <div class="grid-cards">
+
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1507842217343-583bb7270b66?q=80&w=400&auto=format&fit=crop" class="card-img" alt="التفسير">
+                    <div class="card-body">
+                        <h3>التفسير</h3>
+                        <p>تدبر وفهم معاني القرآن الكريم المقررة بالمنهج.</p>
+                        <button class="btn-action enroll-btn">انضم للدرس</button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1516979187457-637abb4f9353?q=80&w=400&auto=format&fit=crop" class="card-img" alt="الحديث">
+                    <div class="card-body">
+                        <h3>الحديث الشريف</h3>
+                        <p>شرح الأحاديث النبوية وبيان معانيها وما ترشد إليه.</p>
+                        <button class="btn-action enroll-btn">انضم للدرس</button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1497633762265-9d179a990aa6?q=80&w=400&auto=format&fit=crop" class="card-img" alt="التوحيد">
+                    <div class="card-body">
+                        <h3>التوحيد</h3>
+                        <p>ترسيخ مسائل العقيدة الإسلامية بالأدلة النقلية والعقلية.</p>
+                        <button class="btn-action enroll-btn">انضم للدرس</button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?q=80&w=400&auto=format&fit=crop" class="card-img" alt="الميراث">
+                    <div class="card-body">
+                        <h3>الميراث</h3>
+                        <p>شرح مسائل المواريث وحلها بقواعد بسيطة وتطبيقات عمليّة.</p>
+                        <button class="btn-action enroll-btn">انضم للدرس</button>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- كارت التواصل والاشتراك -->
+        <section id="contact" class="contact-box">
+            <h2>تواصل واشترك الآن مع الأستاذة لوزة 📞</h2>
+            <p>للحجز والاشتراك في المجموعات الأونلاين أو الحضور المباشر:</p>
+            <div class="contact-buttons">
+                <a href="tel:01027478801" class="btn-call">
+                    <i class="fa-solid fa-phone"></i> اتصل بنا: 01027478801
+                </a>
+                <a href="https://wa.me/201274243603" target="_blank" class="btn-whatsapp">
+                    <i class="fa-brands fa-whatsapp"></i> واتساب: 01274243603
+                </a>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- الفوتر -->
+    <footer>
+        <p>جميع الحقوق محفوظة &copy; 2026 - منصة الأستاذة لوزة للعلوم الشرعية الأزهرية</p>
+    </footer>
+
+    <!-- كود الجافاسكربت للتفاعل والتمرير -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // التمرير السلس لشريط التنقل
+            const navLinks = document.querySelectorAll('nav a, .hero a');
+            navLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    const targetId = link.getAttribute('href');
+                    if(targetId.startsWith('#')) {
+                        e.preventDefault();
+                        const targetSection = document.querySelector(targetId);
+                        if (targetSection) {
+                            targetSection.scrollIntoView({ behavior: 'smooth' });
+                        }
+                    }
+                });
+            });
+
+            // تفاعل أزرار الدروس
+            const enrollButtons = document.querySelectorAll('.enroll-btn');
+            enrollButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const contactSection = document.querySelector('#contact');
+                    contactSection.scrollIntoView({ behavior: 'smooth' });
+                    setTimeout(() => {
+                        alert('أهلاً بك! تواصل معنا فوراً عبر الهاتف أو الواتساب الموجود في الأسفل لتأكيد حجز المادة.');
+                    }, 400);
+                });
+            });
+        });
+    </script>
+</body>
+</html>
